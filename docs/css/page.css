@@ -4,10 +4,11 @@
 html, body { overflow: hidden; overscroll-behavior: none; }
 html { background: #2a1a18; }
 body { font: 600 16px/1.4 Spectral, Georgia, serif; color: var(--ink); }
-#bg { position: fixed; inset: -8%; width: 116%; height: 116%; filter: blur(38px) brightness(.62) saturate(.9); }
-#stage { touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; position: fixed; top: 0; left: 50%; transform: translateX(-50%); overflow: hidden; background: #e2e6de; }
+/* a computer sees the invitation on a quiet, warm dark ground */
+body { min-height: 100dvh; background: radial-gradient(ellipse 46% 70% at 50% 50%, rgba(255, 196, 120, .2), rgba(255, 196, 120, 0) 70%), radial-gradient(ellipse 90% 110% at 50% 45%, rgba(60, 6, 20, 0) 30%, rgba(30, 4, 12, .55)), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23e9c27a' stroke-opacity='.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M60.0 54.0Q53.1 44.5 60.0 34.0Q66.9 44.5 60.0 54.0M64.2 55.8Q66.1 44.1 78.4 41.6Q75.9 53.9 64.2 55.8M66.0 60.0Q75.5 53.1 86.0 60.0Q75.5 66.9 66.0 60.0M64.2 64.2Q75.9 66.1 78.4 78.4Q66.1 75.9 64.2 64.2M60.0 66.0Q66.9 75.5 60.0 86.0Q53.1 75.5 60.0 66.0M55.8 64.2Q53.9 75.9 41.6 78.4Q44.1 66.1 55.8 64.2M54.0 60.0Q44.5 66.9 34.0 60.0Q44.5 53.1 54.0 60.0M55.8 55.8Q44.1 53.9 41.6 41.6Q53.9 44.1 55.8 55.8M63.1 52.6Q60.4 46.5 66.9 43.4Q69.2 50.1 63.1 52.6M67.4 56.9Q69.9 50.8 76.6 53.1Q73.5 59.6 67.4 56.9M67.4 63.1Q73.5 60.4 76.6 66.9Q69.9 69.2 67.4 63.1M63.1 67.4Q69.2 69.9 66.9 76.6Q60.4 73.5 63.1 67.4M56.9 67.4Q59.6 73.5 53.1 76.6Q50.8 69.9 56.9 67.4M52.6 63.1Q50.1 69.2 43.4 66.9Q46.5 60.4 52.6 63.1M52.6 56.9Q46.5 59.6 43.4 53.1Q50.1 50.8 52.6 56.9M56.9 52.6Q50.8 50.1 53.1 43.4Q59.6 46.5 56.9 52.6' stroke-width='1.1'/%3E%3Cpath d='M60 28a32 32 0 1 1 0 64a32 32 0 1 1 0 -64' stroke-width='1'/%3E%3Cpath d='M60.0 22.0h0M74.5 24.9h0M86.9 33.1h0M95.1 45.5h0M98.0 60.0h0M95.1 74.5h0M86.9 86.9h0M74.5 95.1h0M60.0 98.0h0M45.5 95.1h0M33.1 86.9h0M24.9 74.5h0M22.0 60.0h0M24.9 45.5h0M33.1 33.1h0M45.5 24.9h0' stroke-width='2.2'/%3E%3Cpath d='M0.0 -2.0Q-3.3 -4.8 0.0 -9.0Q3.3 -4.8 0.0 -2.0M2.0 -0.0Q4.8 -3.3 9.0 -0.0Q4.8 3.3 2.0 -0.0M0.0 2.0Q3.3 4.8 0.0 9.0Q-3.3 4.8 0.0 2.0M-2.0 0.0Q-4.8 3.3 -9.0 0.0Q-4.8 -3.3 -2.0 0.0' stroke-width='1' transform='translate%280 0%29'/%3E%3Cpath d='M0.0 -2.0Q-3.3 -4.8 0.0 -9.0Q3.3 -4.8 0.0 -2.0M2.0 -0.0Q4.8 -3.3 9.0 -0.0Q4.8 3.3 2.0 -0.0M0.0 2.0Q3.3 4.8 0.0 9.0Q-3.3 4.8 0.0 2.0M-2.0 0.0Q-4.8 3.3 -9.0 0.0Q-4.8 -3.3 -2.0 0.0' stroke-width='1' transform='translate%28120 0%29'/%3E%3Cpath d='M0.0 -2.0Q-3.3 -4.8 0.0 -9.0Q3.3 -4.8 0.0 -2.0M2.0 -0.0Q4.8 -3.3 9.0 -0.0Q4.8 3.3 2.0 -0.0M0.0 2.0Q3.3 4.8 0.0 9.0Q-3.3 4.8 0.0 2.0M-2.0 0.0Q-4.8 3.3 -9.0 0.0Q-4.8 -3.3 -2.0 0.0' stroke-width='1' transform='translate%280 120%29'/%3E%3Cpath d='M0.0 -2.0Q-3.3 -4.8 0.0 -9.0Q3.3 -4.8 0.0 -2.0M2.0 -0.0Q4.8 -3.3 9.0 -0.0Q4.8 3.3 2.0 -0.0M0.0 2.0Q3.3 4.8 0.0 9.0Q-3.3 4.8 0.0 2.0M-2.0 0.0Q-4.8 3.3 -9.0 0.0Q-4.8 -3.3 -2.0 0.0' stroke-width='1' transform='translate%28120 120%29'/%3E%3C/g%3E%3C/svg%3E") center / 132px repeat, #5e1527; }
+#stage { touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; position: fixed; top: 0; left: 50%; width: min(100%, 56.25vh); height: 100%; transform: translateX(-50%); overflow: hidden; background: #e2e6de; }
 .wide #stage { box-shadow: 0 0 90px rgba(20, 8, 4, .55); }
-#gl, #fx, #vignette, #cards, #veil, #cover { position: absolute; inset: 0; width: 100%; height: 100%; }
+#gl, #fx, #vignette, #cards, #veil { position: absolute; inset: 0; width: 100%; height: 100%; }
 #gl, #fx { object-fit: cover; } #gl, #fx { opacity: 0; transition: opacity 1.2s; } .ready #gl, .ready #fx { opacity: 1; }
 #fx, #vignette, #cards, #veil { pointer-events: none; }
 #vignette { background: radial-gradient(farthest-corner at 50% 50%, rgba(40, 20, 10, 0) 62%, rgba(40, 20, 10, .2)); }
@@ -23,30 +24,66 @@ body { font: 600 16px/1.4 Spectral, Georgia, serif; color: var(--ink); }
 .g small { font: italic 600 .37em Spectral, serif; margin: 0 .54em; position: relative; top: -.12em; -webkit-text-stroke: 0; }
 .card svg { position: absolute; overflow: visible; width: 1px; height: 1px; fill: none; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transform: scale(calc(var(--n) * .86)); transform-origin: 0 0; transition: opacity 1s; }
 .card.on svg { opacity: 1; } .card svg .w { stroke-width: 2; opacity: .7; }
-.acts { position: absolute; left: 0; transform: translateX(-50%); display: flex; gap: 10px; white-space: nowrap; opacity: 0; transition: opacity .3s; }
-.card.on .acts { opacity: 1; pointer-events: auto; transition: opacity .8s 1.3s; }
+.acts { position: absolute; left: 0; transform: translateX(-50%); display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: max-content; max-width: 96vw; white-space: nowrap; opacity: 0; transition: opacity .3s; }
+.card.on .acts { opacity: 1; pointer-events: auto; transition: opacity .8s var(--d, 1.3s); }
 
 /* buttons: cream paper, one fine gold line */
-.pill, #open, #more, #next { font: 600 15px/1 Spectral, Georgia, serif; color: var(--title); background: var(--paper); border: 1px solid var(--line); border-radius: 99px; padding: 0 18px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; cursor: pointer; box-shadow: 0 2px 10px rgba(50, 20, 10, .2); }
+.pill, #open { font: 600 15px/1 Spectral, Georgia, serif; color: var(--title); background: var(--paper); border: 1px solid var(--line); border-radius: 99px; padding: 0 18px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; cursor: pointer; box-shadow: 0 2px 10px rgba(50, 20, 10, .2); }
 button:focus-visible, a:focus-visible { outline: 2px solid var(--title); outline-offset: 3px; }
-.pill:active, #open:active, #more:active, #next:active svg, #music:active { transform: translateY(1px); }
-#nav { position: absolute; left: 14px; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); display: flex; justify-content: space-between; opacity: 0; pointer-events: none; transition: opacity .8s; } .opened #nav { opacity: 1; pointer-events: auto; }
-#music { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--paper); color: var(--title); display: grid; place-items: center; cursor: pointer; box-shadow: 0 2px 10px rgba(50, 20, 10, .2); }
-#music svg { width: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } #music ellipse { fill: currentColor; stroke: none; } #music[aria-pressed=true] .off { display: none; }
-#next { position: absolute; left: 50%; transform: translateX(-50%); gap: 7px; opacity: 0; transition: opacity .3s; } #next.on { opacity: 1; transition: opacity .7s .5s; } #next svg { width: 15px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; } #next.call svg { animation: nod 1.5s ease-in-out infinite; }
-@keyframes nod { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
+.pill:active, #open:active { transform: translateY(1px); }
+.acts .pill { gap: 7px; min-height: 42px; padding: 0 17px 0 14px; background: rgba(251, 242, 224, .94); } .acts .pill svg { position: static; transform: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 1; transition: none; }
+/* at the bottom: a small Aepan seal to pause and play (its white ring fills as the scene goes by), music and all events beside it, on a soft shade instead of a box */
+#nav { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 0 calc(14px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; justify-items: center; opacity: 0; transition: opacity .8s; } .opened #nav { opacity: 1; } #nav, #nav::before { pointer-events: none; }
+#nav::before { content: ""; position: absolute; inset: -70px 0 0; background: linear-gradient(rgba(38, 12, 8, 0), rgba(38, 12, 8, .3) 45%, rgba(38, 12, 8, .64)); }
+#nav button { position: relative; font: 600 13px/1 Spectral, Georgia, serif; letter-spacing: .02em; color: var(--cream); background: none; border: 0; border-radius: 16px; min-width: 76px; height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; } .opened #nav button { pointer-events: auto; } #nav button:active { opacity: .7; } #nav button:focus-visible { outline-color: var(--cream); outline-offset: -2px; }
+#nav svg { width: 23px; height: 23px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#music ellipse { fill: currentColor; stroke: none; } #music[aria-pressed=true] .off { display: none; }
+#nav #play { width: 72px; min-width: 72px; height: 72px; border-radius: 50%; } #nav #play:active { opacity: 1; transform: scale(.95); } #nav #play svg { position: relative; width: 27px; height: 27px; stroke-width: 2.6; }
+#nav #play .seal { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; stroke: #fbf1e2; stroke-width: 1.5; filter: drop-shadow(0 2px 6px rgba(30, 8, 0, .45)); } .seal .geru { fill: #a8452f; stroke: none; } .seal .track { stroke-opacity: .4; } .seal .ring { stroke-width: 3.2; stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - var(--r, 0)); }
+#play .pl { fill: currentColor; stroke-width: 1.6; } #play .pa, #play .re, #play[data-mode="pause"] .pl, #play[data-mode="again"] .pl { display: none; } #play[data-mode="pause"] .pa, #play[data-mode="again"] .re { display: inline; }
+/* waiting for the next scene's sharp pictures: a small Aepan turns, like a video buffering */
+#spin { position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; opacity: 0; pointer-events: none; transition: opacity .3s; } .waiting #spin { opacity: 1; transition: opacity .4s .45s; }
+#spin svg { width: 100%; height: 100%; overflow: visible; animation: turn 4s linear infinite paused; } .waiting #spin svg { animation-play-state: running; } @keyframes turn { to { transform: rotate(1turn); } }
 /* how far along: one line for each scene, as in a story */
 #way { position: absolute; left: 12px; right: 12px; top: calc(9px + env(safe-area-inset-top)); display: flex; gap: 4px; pointer-events: none; opacity: 0; transition: opacity .8s; --c: 123, 22, 49; } #way.night { --c: 253, 243, 223; } .opened #way { opacity: 1; }
-#way i { flex: 1; height: 3px; border-radius: 3px; overflow: hidden; background: rgba(var(--c), .24); } #way i::after { content: ""; display: block; height: 100%; border-radius: 3px; background: rgba(var(--c), .85); transform: scaleX(var(--f, 0)); transform-origin: 0 0; }
+#way i { flex: 1; height: 3px; border-radius: 3px; overflow: hidden; background: rgba(var(--c), .3); transition: background-color .6s; } #way { isolation: isolate; } #way::before { content: ""; position: absolute; z-index: -1; left: -12px; right: -12px; top: calc(-9px - env(safe-area-inset-top)); height: calc(52px + env(safe-area-inset-top)); background: linear-gradient(rgba(38, 12, 8, .5), rgba(38, 12, 8, 0)); opacity: 0; transition: opacity .6s; } #way.scrim::before { opacity: 1; } #way i::after { content: ""; display: block; height: 100%; border-radius: 3px; background: rgba(var(--c), .9); transition: background-color .6s; transform: scaleX(var(--f, 0)); transform-origin: 0 0; }
 
 /* the first picture */
-#cover { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: calc(var(--v) * 210); color: var(--title); transition: opacity .7s, visibility 0s .7s; background: linear-gradient(rgba(248, 244, 232, .62), rgba(248, 244, 232, .5) 34%, rgba(248, 244, 232, 0) 52%); }
-#cover .dev { font: 400 calc(var(--u) * 50)/1.2 'Tiro Devanagari Hindi', serif; }
-#cover h1 { font: 400 calc(var(--u) * 160)/1 'Great Vibes', cursive; margin-top: calc(var(--u) * 52); white-space: nowrap; -webkit-text-stroke: .0095em; } #cover h1 i { font: italic 600 .34em Spectral, serif; margin: 0 .1em; -webkit-text-stroke: 0; position: relative; top: -.2em; }
-#cover .when { font-size: calc(var(--u) * 50); line-height: 1.2; color: var(--ink); margin-top: calc(var(--u) * 26); }
-#open { position: relative; overflow: hidden; margin-top: calc(var(--u) * 62); min-height: 50px; padding: 0 28px; font-size: 17px; color: var(--paper); background: var(--title); border-color: var(--gold); transition: background .4s; }
-#open:disabled { background: #a8707c; cursor: default; } #open b { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--gold); transform: scaleX(var(--p, 0)); transform-origin: 0 0; transition: transform .3s, opacity .4s; } #open:not(:disabled) b { opacity: 0; }
-.opened #cover { opacity: 0; visibility: hidden; }
+#intro h1 { font: 400 calc(var(--u) * 160)/1 'Great Vibes', cursive; margin-top: calc(var(--u) * 52); white-space: nowrap; -webkit-text-stroke: .0095em; } #intro h1 i { font: italic 600 .34em Spectral, serif; margin: 0 .1em; -webkit-text-stroke: 0; position: relative; top: -.2em; }
+#intro .when { font-size: calc(var(--u) * 50); line-height: 1.2; color: var(--ink); margin-top: calc(var(--u) * 26 - .25em); }
+#open { position: relative; min-height: 50px; padding: 0 28px; font-size: 17px; color: var(--paper); background: var(--title); border-color: var(--gold); transition: background .4s; }
+#aepan .disk { animation: bloom 1s cubic-bezier(.2, .7, .3, 1) both; transform-origin: 0 0; } @keyframes bloom { from { opacity: 0; transform: scale(.9); } }
+/* the opening: a large Aepan is drawn on plain paper (white rice-paste lines on geru) while the first scenes load; then it fades, the scene comes up and the cover writes itself in */
+#intro { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-bottom: calc(var(--v) * 120); text-align: center; transition: opacity .9s .35s, transform 1.2s .35s cubic-bezier(.4, 0, .2, 1), visibility 0s 1.3s; }
+.ready #intro { opacity: 0; transform: scale(.9); visibility: hidden; pointer-events: none; }
+#aepan { position: relative; width: min(calc(var(--u) * 860), 86%); aspect-ratio: 1; } #aepan svg { width: 100%; height: 100%; overflow: visible; transition: transform .6s cubic-bezier(.3, 1.6, .5, 1); }
+#aepan::before { content: ""; position: absolute; inset: -14%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 214, 140, .55), rgba(255, 214, 140, 0)); opacity: 0; transition: opacity .6s; } .drawn #aepan::before { opacity: 1; } .drawn #aepan svg { transform: scale(1.035); }
+#aepan .disk { animation: bloom 1.1s cubic-bezier(.2, .7, .3, 1) both; transform-origin: 0 0; } @keyframes bloom { from { opacity: 0; transform: scale(.9); } }
+#intro .sw { font: 400 calc(var(--u) * 92)/1.2 'Tiro Devanagari Hindi', serif; color: var(--title); margin-top: calc(var(--u) * 70 - .25em); }
+#note { font: italic 600 calc(var(--u) * 44)/1.35 Spectral, Georgia, serif; color: var(--soft); max-width: 86%; text-wrap: balance; margin-top: calc(var(--u) * 22 - .25em); }
+/* words write themselves in from the left, like the cards in the scenes */
+#intro p, #intro h1, #intro .when { -webkit-mask: linear-gradient(90deg, #000 38%, transparent 62%) 100% 0 / 260% 100% no-repeat; mask: linear-gradient(90deg, #000 38%, transparent 62%) 100% 0 / 260% 100% no-repeat; }
+.lettered #note, .named #intro .sw, .named #intro h1, .named #intro .when { -webkit-mask-position: 0 0; mask-position: 0 0; transition: -webkit-mask-position 1.4s cubic-bezier(.45, .1, .4, 1) var(--d, 0s), mask-position 1.4s cubic-bezier(.45, .1, .4, 1) var(--d, 0s); }
+/* room for the script's flourishes (the loop of the R, the top of the P), which reach outside the letters' own box and would be cut by the mask; the negative margins keep everything where it was */
+#intro p, #intro .when { padding: .25em .4em; margin-left: -.4em; margin-right: -.4em; margin-bottom: -.25em; } #intro h1 { padding: .35em .45em; margin: calc(var(--u) * 52 - .35em) -.45em -.35em; }
+#intro .sw { --d: .5s; } #note { --d: 1.1s; } #intro h1 { --d: .6s; } #intro .when { --d: .9s; }
+#open { margin-top: calc(var(--u) * 70); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .6s, transform .6s, visibility 0s .6s, background .4s; } .ready #open { opacity: 1; visibility: inherit; transform: none; transition: opacity .6s 1.1s, transform .6s 1.1s, visibility 0s 1.1s, background .4s; }
+.aepan path { fill: none; stroke: #fbf1e2; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; } .aepan .dots { stroke-width: 3.6; } .aepan .c { fill: #fbf1e2; stroke: none; }
+
+/* one opening: the Aepan, the names and the button on one warm sheet; the tap opens it like a door onto the hills */
+#intro, .ready #intro { opacity: 1; transform: none; visibility: visible; pointer-events: auto; padding: 0 0 calc(var(--v) * 60); background: radial-gradient(ellipse 80% 60% at 50% 38%, #fdf7ea, #f6ead2 75%, #efdfc2); transition: opacity .9s .15s, visibility 0s 1.1s; }
+.opened #intro { opacity: 0; visibility: hidden; pointer-events: none; }
+#aepan { width: min(calc(var(--u) * 760), 78%); transition: transform 1.1s cubic-bezier(.5, 0, .7, .4), opacity .8s; } .opened #aepan { transform: scale(1.7); opacity: 0; }
+#aepan .fine path { stroke-width: 1.2; }
+#intro .sw { font-size: calc(var(--u) * 66); }
+#intro h1 { color: var(--title); font-size: calc(var(--u) * 158); margin-top: calc(var(--u) * 58 - .35em); }
+#intro .when { font-weight: 600; margin-top: calc(var(--u) * 30 - .25em); }
+#door { position: relative; width: 100%; height: 56px; margin-top: calc(var(--u) * 62); display: grid; place-items: center; } #door > * { grid-area: 1 / 1; margin: 0; }
+/* first the line about the Aepan, alone; once it has been read, the welcome, the names and the date are written in its place (.named, set in page.js) */
+#hello { position: relative; width: 100%; margin-top: calc(var(--u) * 56); } #hello .sw { margin-top: -.25em; }
+#hello #note { position: absolute; left: 0; right: 0; top: calc(var(--u) * 24); margin: 0 auto; max-width: 84%; font-size: calc(var(--u) * 50); } .lettered #hello #note { transition: opacity .45s, mask-position 1s cubic-bezier(.45, .1, .4, 1) .15s, -webkit-mask-position 1s cubic-bezier(.45, .1, .4, 1) .15s; } .named #hello #note { opacity: 0; }
+.ready #open { transition: opacity .6s .25s, transform .6s .25s, visibility 0s .25s, background .4s; } .opened #open { visibility: hidden; }
+#intro .sw { --d: .35s; } #intro h1 { --d: .6s; } #intro .when { --d: 1s; }
 
 /* every event on one sheet of paper */
 dialog { border: 0; outline: none; background: none; margin: auto auto 0; width: min(100%, 460px); max-width: none; max-height: 88dvh; overflow: visible; color: var(--ink); } dialog::backdrop { background: rgba(30, 14, 12, .55); }
@@ -57,8 +94,11 @@ dialog[open] { animation: rise .38s cubic-bezier(.2, .8, .3, 1); } @keyframes ri
 .paper li button { width: 100%; min-height: 46px; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 12px; font: inherit; color: var(--ink); text-align: left; background: none; border: 0; border-bottom: 1px solid rgba(207, 168, 104, .45); cursor: pointer; padding: 8px 0; } .paper li b { font-size: 17.5px; color: var(--title); font-weight: 600; } .paper li em { grid-column: 1 / -1; font-size: 14.5px; color: var(--soft); }
 .paper address { font-style: normal; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0 0; font-size: 15px; line-height: 1.45; } .paper .pill { box-shadow: none; flex: none; } .paper .wide { width: 100%; margin-top: 22px; background: var(--title); color: var(--paper); border-color: var(--title); min-height: 48px; font-size: 16px; }
 .paper .x { position: absolute; right: 10px; top: 12px; width: 44px; height: 44px; border: 0; background: none; color: var(--title); cursor: pointer; z-index: 1; } .paper .x svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+/* directions: to our home, or to the venue? */
+.place { display: flex; align-items: center; gap: 14px; margin-top: 12px; padding: 14px 14px 14px 16px; border: 1px solid var(--line); border-radius: 16px; background: #fffaf0; color: var(--ink); text-decoration: none; font-size: 15.5px; line-height: 1.4; } .place:active { background: #f6ead2; } .place span { flex: 1; } .place b { display: block; font-size: 19px; line-height: 1.3; color: var(--title); } .place em { display: block; margin-top: 3px; font-size: 14px; color: var(--soft); }
+.place svg { width: 26px; flex: none; fill: none; stroke: var(--title); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; } .place svg:last-child { width: 18px; stroke-width: 2.2; opacity: .6; }
 @media (min-width: 700px) { dialog { margin: auto; } .paper { border-radius: 20px; border: 3px double var(--line); } }
-@media (prefers-reduced-motion: reduce) { #next svg, dialog[open] { animation: none; } .card.on p { transition: none; } }
+@media (prefers-reduced-motion: reduce) { #spin svg, #aepan .disk, dialog[open] { animation: none; } #intro p, #intro h1, #intro .when { -webkit-mask: none; mask: none; } html:not(.named) :is(#intro .sw, #intro h1, #intro .when) { opacity: 0; } .card.on p { transition: none; } }
 
 /* if the phone cannot draw the film: the words alone, on paper */
-.plain, .plain body { overflow: auto; } .plain #stage, .plain #bg { display: none; } .plain dialog { position: static; display: block; margin: 0 auto; max-height: none; } .plain .paper { max-height: none; border-radius: 0; } .plain .x { display: none; } .plain .paper li button { cursor: default; }
+.plain, .plain body { overflow: auto; } .plain #stage, .plain #where { display: none; } .plain dialog { position: static; display: block; margin: 0 auto; max-height: none; } .plain .paper { max-height: none; border-radius: 0; } .plain .x { display: none; } .plain .paper li button { cursor: default; }

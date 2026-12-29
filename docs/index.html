@@ -11,11 +11,10 @@
 <meta property="og:description" content="29 – 31 January 2027 · Delhi. Tap to open the invitation.">
 <meta property="og:image" content="https://rahulmalkani.github.io/rahulxprachi/preview.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-64 -64 128 128'%3E%3Ccircle r='62' fill='%237b1631'/%3E%3Cpath d='M-34 6C-30 34 -14 38 0 38C14 38 30 34 40 6C28 14 -20 16 -34 6ZM4 0C-9 -12 -5 -30 5 -44C13 -30 16 -12 4 0Z' fill='%23ecca85'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/fonts.css?v=57488b2b">
-<link rel="stylesheet" href="css/page.css?v=cefd4fde">
+<link rel="stylesheet" href="css/fonts.css?v=adbb61be">
+<link rel="stylesheet" href="css/page.css?v=b8ba07e5">
 </head>
 <body>
-<canvas id="bg" width="27" height="48" aria-hidden="true"></canvas>
 <main id="stage">
   <canvas id="gl" aria-hidden="true"></canvas>
   <canvas id="fx" aria-hidden="true"></canvas>
@@ -23,17 +22,17 @@
   <div id="cards"></div>
   <div id="way" aria-hidden="true"></div>
   <nav id="nav">
-    <button id="music" type="button" aria-pressed="false" aria-label="Music"><svg viewBox="0 0 24 24"><path d="M9 18V5.5L19 3.5V16"/><ellipse cx="6.4" cy="18" rx="2.9" ry="2.3"/><ellipse cx="16.4" cy="16" rx="2.9" ry="2.3"/><path class="off" d="M3.5 3.5 20.5 20.5"/></svg></button>
-    <button id="next" type="button" tabindex="-1">Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9 12 16 19 9"/></svg></button>
-    <button id="more" type="button" aria-haspopup="dialog">Events</button>
+    <button id="music" type="button" aria-pressed="false" ><svg viewBox="0 0 24 24"><path d="M9 18V5.5L19 3.5V16"/><ellipse cx="6.4" cy="18" rx="2.9" ry="2.3"/><ellipse cx="16.4" cy="16" rx="2.9" ry="2.3"/><path class="off" d="M3.5 3.5 20.5 20.5"/></svg>Music</button>
+    <button id="play" type="button" data-mode="play" aria-label="Play"><svg class="seal" viewBox="-50 -50 100 100" aria-hidden="true"><circle class="geru" r="49"/><circle class="track" r="45.5"/><path class="ring" pathLength="1" d="M0 -45.5A45.5 45.5 0 1 1 0 45.5A45.5 45.5 0 1 1 0 -45.5"/><path d="M0.00 -28.00Q-4.41 -33.71 0.00 -40.00Q4.41 -33.71 0.00 -28.00M10.72 -25.87Q8.83 -32.83 15.31 -36.96Q16.97 -29.46 10.72 -25.87M19.80 -19.80Q20.72 -26.96 28.28 -28.28Q26.96 -20.72 19.80 -19.80M25.87 -10.72Q29.46 -16.97 36.96 -15.31Q32.83 -8.83 25.87 -10.72M28.00 -0.00Q33.71 -4.41 40.00 -0.00Q33.71 4.41 28.00 -0.00M25.87 10.72Q32.83 8.83 36.96 15.31Q29.46 16.97 25.87 10.72M19.80 19.80Q26.96 20.72 28.28 28.28Q20.72 26.96 19.80 19.80M10.72 25.87Q16.97 29.46 15.31 36.96Q8.83 32.83 10.72 25.87M0.00 28.00Q4.41 33.71 0.00 40.00Q-4.41 33.71 0.00 28.00M-10.72 25.87Q-8.83 32.83 -15.31 36.96Q-16.97 29.46 -10.72 25.87M-19.80 19.80Q-20.72 26.96 -28.28 28.28Q-26.96 20.72 -19.80 19.80M-25.87 10.72Q-29.46 16.97 -36.96 15.31Q-32.83 8.83 -25.87 10.72M-28.00 0.00Q-33.71 4.41 -40.00 0.00Q-33.71 -4.41 -28.00 0.00M-25.87 -10.72Q-32.83 -8.83 -36.96 -15.31Q-29.46 -16.97 -25.87 -10.72M-19.80 -19.80Q-26.96 -20.72 -28.28 -28.28Q-20.72 -26.96 -19.80 -19.80M-10.72 -25.87Q-16.97 -29.46 -15.31 -36.96Q-8.83 -32.83 -10.72 -25.87"/><circle r="25"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M8.5 5.8v12.4L18.5 12Z"/><path class="pa" d="M8.7 6v12M15.3 6v12"/><path class="re" d="M5.5 12a6.5 6.5 0 1 0 2-4.7M5 3.8v4.2h4.2"/></svg></button>
+    <button id="more" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h15v13h-15ZM4.5 10.5h15M8.5 4v4M15.5 4v4"/></svg>Events</button>
   </nav>
   <div id="veil"></div>
-  <section id="cover">
-    <p class="dev" lang="hi">॥ श्री गणेशाय नमः ॥</p>
+  <div id="spin" aria-hidden="true"></div>
+  <section id="intro"><div id="aepan" aria-hidden="true"></div><div id="hello"><p id="note" role="status">Drawing an Aepan at our door, to welcome you…</p><p class="sw" lang="hi">॥ स्वागतम् ॥</p></div>
     <h1><span>Rahul</span> <i>&amp;</i> <span>Prachi</span></h1>
     <p class="when">29 – 31 January 2027 &nbsp;·&nbsp; Delhi</p>
-    <button id="open" type="button" disabled><span>Open the invitation</span><b></b></button>
-  </section>
+    <div id="door"><button id="open" type="button" disabled>Open the invitation</button></div></section>
 </main>
 <dialog id="list" aria-labelledby="lt">
   <div class="paper">
@@ -50,18 +49,26 @@
     <a class="pill wide" data-ics>Add all events to calendar</a>
   </div>
 </dialog>
+<dialog id="where" aria-labelledby="wt">
+  <div class="paper">
+    <button class="x" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></svg></button>
+    <h2 id="wt">Directions</h2>
+    <a class="place" data-map="home" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4-5-6.5-8-6.5-11a6.5 6.5 0 0 1 13 0c0 3-2.5 6-6.5 11ZM12 12.2a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4Z"/></svg><span><b>To our home</b>Ashok Nagar, Delhi<em>Ganesh Pujan, Haldi, Mehendi, Sangeet Samaroh, Sehra Bandi &amp; Ghudchadi</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></a>
+    <a class="place" data-map="venue" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4-5-6.5-8-6.5-11a6.5 6.5 0 0 1 13 0c0 3-2.5 6-6.5 11ZM12 12.2a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4Z"/></svg><span><b>To the venue</b>Starland Gold, Ashok Vihar, Delhi<em>Baraat Aagman, Shubh Vivah</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></a>
+  </div>
+</dialog>
 <noscript><p style="position:relative;padding:2em;text-align:center">Rahul &amp; Prachi · 29 – 31 January 2027 · Delhi. Please turn on JavaScript to open the invitation.</p></noscript>
 <audio id="song" src="audio/music.m4a?v=92dce9b4" loop preload="none"></audio>
 <script src="js/base.js?v=ae784f82"></script>
-<script src="js/content.js?v=04448a93"></script>
+<script src="js/content.js?v=79a7cf03"></script>
 <script src="js/made/art.js?v=c9b9a5dd"></script>
 <script src="js/made/files.js?v=49a2aba5"></script>
-<script src="js/world.js?v=2e06f822"></script>
+<script src="js/world.js?v=96e70995"></script>
 <script src="js/parrot.js?v=c33030a1"></script>
 <script src="js/paint.js?v=e880817d"></script>
-<script src="js/cards.js?v=56287453"></script>
-<script src="js/moving.js?v=3df3e0dc"></script>
+<script src="js/cards.js?v=1282b644"></script>
+<script src="js/moving.js?v=a6937047"></script>
 <script src="js/pictures.js?v=ed434b3e"></script>
-<script src="js/page.js?v=82146c5d"></script>
+<script src="js/page.js?v=c7cb4c4b"></script>
 </body>
 </html>
