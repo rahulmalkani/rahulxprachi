@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+
+# made on this computer
+dist/
+source/film/frames/
+source/film/out/
+
+# private family photos: GitHub Pages on a free account needs a public repo
+source/photos/*.jpg

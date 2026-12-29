@@ -1,0 +1,6 @@
+/* only the letters of ॥ श्री गणेशाय नमः ॥ : for any other Hindi words, make this file again from the full Tiro Devanagari Hindi (pyftsubset --text) */
+@font-face { font-family: 'Tiro Devanagari Hindi'; font-weight: 400; font-display: block; src: url(../fonts/tiro.woff2) format('woff2'); }
+/* v4 lettering: Great Vibes for names, Spectral (with modern full-height numbers built in) for details */
+@font-face { font-family: 'Great Vibes'; font-weight: 400; font-display: block; src: url(../fonts/greatvibes.woff2) format('woff2'); }
+@font-face { font-family: 'Spectral'; font-weight: 600; font-style: normal; font-display: block; src: url(../fonts/spectral.woff2) format('woff2'); }
+@font-face { font-family: 'Spectral'; font-weight: 600; font-style: italic; font-display: block; src: url(../fonts/spectral-i.woff2) format('woff2'); }

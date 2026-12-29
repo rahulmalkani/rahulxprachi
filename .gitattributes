@@ -1,2 +1,9 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+*.ics -text
+*.png binary
+*.webp binary
+*.jpg binary
+*.woff2 binary
+*.m4a binary
+*.wav binary

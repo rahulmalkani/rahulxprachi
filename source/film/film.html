@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>Rahul &amp; Prachi · wedding film</title>
+<link href="fonts/fonts.css" rel="stylesheet">
+<style>
+/* The whole invitation as one camera move. 1080x1920, every frame is a pure function of time: render(t). ?t=8 shows one moment. */
+*{margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+canvas{display:block}
+span{position:absolute;opacity:0}
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<span style="font-family:'Great Vibes'">a</span><span style="font-family:'Tiro Devanagari Hindi'">अ</span><span style="font-family:'Spectral';font-weight:600">a<i>a</i></span>
+<script src="parts.js"></script>
+<script src="layers.js"></script>
+<script src="art.js"></script>
+<script src="scene-parts.js"></script>
+<script src="sky-things.js"></script>
+<script src="parrot.js"></script>
+<script src="film.js"></script>
+</body>
+</html>

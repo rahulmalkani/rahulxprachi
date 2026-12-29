@@ -1,0 +1,12 @@
+{
+  "name": "rahulxprachi",
+  "private": true,
+  "description": "Rahul & Prachi's wedding invitation",
+  "homepage": "https://rahulmalkani.github.io/rahulxprachi/",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "build": "node tools/build.mjs",
+    "pictures": "node tools/bake.mjs"
+  },
+  "engines": { "node": ">=22" }
+}

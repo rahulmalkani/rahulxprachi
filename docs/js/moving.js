@@ -1,0 +1,17 @@
+/* Swipes, taps, wheel and keys. */
+/* ---------- moving ---------- one gesture = one scene. However fast or long the swipe, the camera goes to the next stop at its own calm speed and rests there.
+   Another swipe the same way while it is moving only hurries it along; a swipe the other way turns it back. */
+const M = { t: 0, v: 0, want: STOPS[0], stop: 0, from: 0, pace: 1.75 }; let open = false, jumping = false, openedAt = 0;
+function goStop(i) { i = clamp(i, 0, STOPS.length - 1); if (i !== M.stop) M.from = M.stop; M.stop = i; M.want = STOPS[i]; M.pace = QUIET ? 40 : clamp(Math.abs(M.want - M.t) / 5.5, 1.75, 2.4); }
+const resting = () => Math.abs(M.want - M.t) < .12;
+function move(d) { if (!open || jumping || $("#list").open) return; if (resting()) goStop(M.stop + d); else if (Math.sign(M.want - M.t) === d) M.pace = Math.max(M.pace, 3.4); else goStop(M.stop + d); }
+{ let s = null; const stage = $("#stage"), free = e => !e.target.closest("button,a,dialog");   // touch: acts as soon as the finger has clearly moved, once per touch
+  stage.addEventListener("pointerdown", e => { if (e.isPrimary && e.button === 0 && free(e)) s = { x: e.clientX, y: e.clientY, at: performance.now(), done: false }; else if (!e.isPrimary && s) s.done = true; });
+  addEventListener("pointermove", e => { if (!s || s.done || !e.isPrimary) return; const x = e.clientX - s.x, y = e.clientY - s.y; if (Math.max(Math.abs(x), Math.abs(y)) > 26) { s.done = true; move((Math.abs(y) > Math.abs(x) ? y : x) < 0 ? 1 : -1); } });
+  addEventListener("pointerup", e => { if (s && !s.done && e.isPrimary && performance.now() - s.at < 500) move(1); s = null; }); addEventListener("pointercancel", () => { s = null; });
+  stage.addEventListener("touchmove", e => e.preventDefault(), { passive: false }); }
+{ let last = 0, size = 0, spent = false, sum = 0;   // wheel and trackpad: a trackpad keeps rolling long after the fingers have left; all of that is still the same one gesture
+  addEventListener("wheel", e => { if ($("#list").open || e.ctrlKey) return; e.preventDefault(); const now = performance.now(), d = (Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX) * (e.deltaMode ? 30 : 1), a = Math.abs(d); if (now - last > 180) { spent = false; sum = 0; size = 0; } last = now;
+    if (spent && a > 40 && a > size * 2.2 && resting()) { spent = false; sum = 0; } size = size * .7 + a * .3; if (spent) return; sum += d; if (Math.abs(sum) > 24) { spent = true; move(Math.sign(sum)); } }, { passive: false }); }
+addEventListener("keydown", e => { if (!open || $("#list").open || e.altKey || e.ctrlKey || e.metaKey) return; const k = e.key, on = e.target.closest?.("button,a"); let d = 0; if (["ArrowDown", "ArrowRight", "PageDown"].includes(k) || (k === " " && !on && !e.shiftKey)) d = 1; else if (["ArrowUp", "ArrowLeft", "PageUp"].includes(k) || (k === " " && !on)) d = -1; else if (k === "Home") { e.preventDefault(); jump(0); } else if (k === "End") { e.preventDefault(); jump(STOPS.length - 1); } if (d) { e.preventDefault(); if (!e.repeat) move(d); } });
+async function jump(i) { i = clamp(i, 0, STOPS.length - 1); if (jumping) return; if (Math.abs(STOPS[i] - M.t) < 13 && !QUIET) return goStop(i); jumping = true; $("#veil").classList.add("on"); await wait(400); M.t = Math.max(0, STOPS[i] - 1.6); M.v = 0; goStop(i); LV.banner = M.t > T3 ? 9 : -1; LV.home = -1; await until(() => have(M.t, 1)); await wait(60); $("#veil").classList.remove("on"); jumping = false; }

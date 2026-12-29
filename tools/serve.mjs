@@ -1,0 +1,6 @@
+// npm start : shows the site at http://localhost:8080 on this computer
+import { createServer } from "node:http"; import { readFileSync } from "node:fs"; import { join, normalize } from "node:path"; import { fileURLToPath } from "node:url";
+const root = fileURLToPath(new URL("../docs/", import.meta.url)), port = +process.argv[2] || 8080, T = { html: "text/html", js: "text/javascript", css: "text/css", webp: "image/webp", jpg: "image/jpeg", woff2: "font/woff2", m4a: "audio/mp4", ics: "text/calendar" };
+createServer((q, r) => { let f = normalize(decodeURIComponent(q.url.split("?")[0])); if (f.endsWith("/")) f += "index.html"; let b; try { b = readFileSync(join(root, f)); } catch { r.writeHead(404); return r.end(); }
+  const h = { "content-type": T[f.split(".").pop()] || "application/octet-stream", "cache-control": "no-cache", "accept-ranges": "bytes" }, g = /bytes=(\d+)-(\d*)/.exec(q.headers.range || "");
+  if (g) { const a = +g[1], z = g[2] ? Math.min(+g[2], b.length - 1) : b.length - 1; r.writeHead(206, { ...h, "content-range": `bytes ${a}-${z}/${b.length}` }); r.end(b.subarray(a, z + 1)); } else { r.writeHead(200, h); r.end(b); } }).listen(port, "127.0.0.1", () => console.log(`http://localhost:${port}`));
